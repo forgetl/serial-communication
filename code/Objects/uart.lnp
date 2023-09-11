@@ -1,0 +1,6 @@
+".\Objects\main.obj",
+".\Objects\uart.obj",
+".\Objects\seg.obj",
+".\Objects\exit0.obj" 
+TO ".\Objects\uart" 
+PRINT(".\Listings\uart.m51") RAMSIZE(256) 

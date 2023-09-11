@@ -1,0 +1,53 @@
+C51 COMPILER V9.57.0.0   SEG                                                               05/25/2023 20:47:41 PAGE 1   
+
+
+C51 COMPILER V9.57.0.0, COMPILATION OF MODULE SEG
+OBJECT MODULE PLACED IN .\Objects\seg.obj
+COMPILER INVOKED BY: D:\Keil_v5\C51\BIN\C51.EXE seg.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\seg.l
+                    -st) TABS(2) OBJECT(.\Objects\seg.obj)
+
+line level    source
+
+   1          #include "seg.h"
+   2          
+   3          unsigned char code segduan[17]={0xc0,0xf9,0xa4,0xb0,0x99,0x92,0x82,0xf8,0x80,0x90,0x88,0x83,0xc6,0xa1,0x86
+             -,0x8e};
+   4          
+   5          
+   6          
+   7          void delay(unsigned int i)
+   8          {
+   9   1        while(i--); 
+  10   1      }
+  11          
+  12          
+  13          void segdisplay(unsigned char *a){
+  14   1        unsigned char i;
+  15   1        unsigned char j=0;
+  16   1        unsigned int count;
+  17   1        for(i=0;i<strlen(a);i++){
+  18   2          for(count=0;count<100;count++){
+  19   3            for(j=0;j<8;j++){
+  20   4              LS=~(0xFF&(0x80 >> j));
+  21   4              SEG=segduan[a[(i+j)%(strlen(a))]-48]; 
+  22   4              delay(100); 
+  23   4              SEG=0xFF;
+  24   4            }
+  25   3          }
+  26   2        }
+  27   1      }
+  28          
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    149    ----
+   CONSTANT SIZE    =     17    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       7
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

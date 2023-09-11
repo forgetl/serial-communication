@@ -1,0 +1,87 @@
+C51 COMPILER V9.57.0.0   UART                                                              05/25/2023 20:47:41 PAGE 1   
+
+
+C51 COMPILER V9.57.0.0, COMPILATION OF MODULE UART
+OBJECT MODULE PLACED IN .\Objects\uart.obj
+COMPILER INVOKED BY: D:\Keil_v5\C51\BIN\C51.EXE uart.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\uart
+                    -.lst) TABS(2) OBJECT(.\Objects\uart.obj)
+
+line level    source
+
+   1          #include "uart.h"
+   2          
+   3          unsigned int uart_rx_cnt=0;
+   4          unsigned char uart_rx[UART_BUF_SIZE];
+   5          unsigned char uart_rx_rp=0,uart_rx_wp=0;
+   6          
+   7          
+   8          
+   9          void UsartInit()
+  10          {
+  11   1        SCON=0X50;      //设置为工作方式1,8位uart，波特率可变
+  12   1        TMOD=0X20;      //设置计数器工作方式2，8位自动重装
+  13   1        PCON=0X80;      //波特率加倍
+  14   1        TH1=0XF3;       //计数器初始值设置，注意波特率是4800的
+  15   1        TL1=0XF3;
+  16   1        ES=1;           //打开接收中断
+  17   1        EA=1;           //打开总中断
+  18   1        TR1=1;          //打开计数器
+  19   1      }
+  20          
+  21          void UART1_SendData(char c){
+  22   1        ES=0;
+  23   1        SBUF=c;
+  24   1        while(!TI);
+  25   1        TI=0;
+  26   1        ES=1;
+  27   1      }
+  28          
+  29          char putchar(char c){
+  30   1        UART1_SendData(c);
+  31   1        return c;
+  32   1      }
+  33          
+  34          char uart_getchar(){
+  35   1        unsigned char ch;
+  36   1        while(uart_rx_cnt == 0){};
+  37   1          ES = 0;
+  38   1          ch = uart_rx[uart_rx_rp];
+  39   1          uart_rx_rp = (uart_rx_rp + 1) % UART_BUF_SIZE;
+  40   1          uart_rx_cnt--;
+  41   1          ES = 1;
+  42   1          return ch;
+  43   1      }
+  44          
+  45          char _getkey(){
+  46   1        return uart_getchar();
+  47   1      }
+  48          
+  49          
+  50          void Usart() interrupt 4{
+  51   1        ES= 0; //关串行口中断
+  52   1        if(RI){
+  53   2          RI= 0; //接收中断信号清零，表示将继续接收
+  54   2          if(uart_rx_cnt < UART_BUF_SIZE){
+C51 COMPILER V9.57.0.0   UART                                                              05/25/2023 20:47:41 PAGE 2   
+
+  55   3            uart_rx[uart_rx_wp] = SBUF;
+  56   3            uart_rx_wp = (uart_rx_wp + 1) % UART_BUF_SIZE;
+  57   3            uart_rx_cnt++;
+  58   3          }
+  59   2        }
+  60   1        ES= 1; //开串行口中断
+  61   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    175    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     24    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

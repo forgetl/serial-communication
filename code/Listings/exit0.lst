@@ -1,0 +1,38 @@
+C51 COMPILER V9.57.0.0   EXIT0                                                             05/25/2023 20:47:41 PAGE 1   
+
+
+C51 COMPILER V9.57.0.0, COMPILATION OF MODULE EXIT0
+OBJECT MODULE PLACED IN .\Objects\exit0.obj
+COMPILER INVOKED BY: D:\Keil_v5\C51\BIN\C51.EXE exit0.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\exi
+                    -t0.lst) TABS(2) OBJECT(.\Objects\exit0.obj)
+
+line level    source
+
+   1          #include "exit0.h"
+   2          
+   3          unsigned char flag=0;
+   4          
+   5          void Exit0Init()
+   6          {
+   7   1        IT0=1;//跳变沿出发方式（下降沿）
+   8   1        EX0=1;//打开INT0的中断允许。  
+   9   1        EA=1;//打开总中断 
+  10   1      }
+  11          
+  12          void Exit0_intr() interrupt 0 { 
+  13   1        flag=0;
+  14   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     11    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      1    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)
